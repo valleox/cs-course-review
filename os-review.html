@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>操作系统原理 · 考前复习</title>
+<style>
+:root{--ink:#162d2b;--muted:#596d69;--bg:#f5f6f1;--paper:#fff;--line:#dce4da;--accent:#176e58;--accent2:#e4f3e9;--gold:#a76122;--warn:#fff1dd;--shadow:0 8px 24px #193e2d0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Microsoft Yahei","PingFang SC",sans-serif}a{color:var(--accent);text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #7ab9a4;outline-offset:3px}button{background:var(--paper);color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:7px 13px;font-weight:600}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:white;border-color:var(--accent)}.layout{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;padding:25px 18px;background:var(--paper);border-right:1px solid var(--line)}.brand{font-size:19px;font-weight:800;letter-spacing:-.5px}.brand small{display:block;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:1px}.back{font-size:13px;display:inline-block;margin:12px 0 20px}.progress{background:var(--accent2);padding:13px;border-radius:12px;font-size:13px}.track{height:7px;margin-top:8px;border-radius:9px;background:#c7e1d4;overflow:hidden}.bar{height:100%;background:var(--accent);width:0;transition:width .25s}.search{width:100%;padding:10px;margin:17px 0 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}nav a{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:8px;font-size:14px;color:var(--muted);line-height:1.5}nav a:hover,nav a.active{background:var(--accent2);color:var(--accent);font-weight:700}.navnum{font-size:12px;color:var(--accent);width:26px;flex:none}.status{margin-left:auto;color:var(--accent);font-weight:bold}.main{min-width:0;max-width:1100px;padding:36px 48px 80px;margin:auto;width:100%}.hero{background:#153b34;color:#fff;border-radius:18px;padding:36px 35px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:230px;height:230px;border:35px solid #fff1;border-radius:50%;top:-105px;right:-55px;pointer-events:none}.eyebrow{font-size:12px;letter-spacing:2px;color:#a8d9bb;font-weight:700}.hero h1{font-size:clamp(30px,4vw,47px);line-height:1.15;letter-spacing:-1px;margin:12px 0 14px}.hero p{max-width:695px;color:#e1eee6;margin:0 0 23px}.hero-links{display:flex;gap:9px;flex-wrap:wrap}.hero-links a{background:#f2f8ef;border-radius:9px;padding:9px 14px;color:#17473a;font-size:14px;font-weight:700}.hero-links a.secondary{background:#ffffff16;color:#fff;border:1px solid #ffffff45}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.metric{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}.metric strong{display:block;color:var(--accent);font-size:25px;line-height:1.3}.metric span{font-size:13px;color:var(--muted)}.note,.tip,.warning{padding:12px 16px;border-radius:9px;margin:14px 0;background:var(--accent2);border-left:4px solid var(--accent);font-size:15px}.warning{background:var(--warn);border-color:var(--gold)}.source{color:var(--muted);font-size:13px;margin:0 0 15px}.chapter{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 30px;box-shadow:var(--shadow)}.chapter-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}.chapter-head h2{margin:0;font-size:26px;line-height:1.35;letter-spacing:-.5px}.topic{font-size:12px;letter-spacing:.05em;color:var(--accent);font-weight:700}.done{white-space:nowrap;font-size:13px}.done.checked{background:var(--accent2);border-color:var(--accent)}h3{color:var(--accent);font-size:19px;margin:24px 0 7px;line-height:1.45}h4{font-size:16px;margin:16px 0 4px}p{margin:7px 0 12px}ul,ol{padding-left:23px;margin:8px 0 14px}li{margin:5px 0}b,strong{font-weight:720}table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14px}th,td{text-align:left;padding:9px 11px;border:1px solid var(--line);vertical-align:top}th{background:var(--accent2);color:var(--ink);font-weight:700}tr:nth-child(even) td{background:#f7faf7}.table-wrap{overflow-x:auto}.formula{background:#f0f6f1;padding:13px 16px;border-radius:8px;font-family:ui-monospace,Consolas,monospace;overflow:auto;line-height:1.8;white-space:pre-wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1b302c;color:#ecf6ee;border-radius:10px;padding:14px;line-height:1.55;overflow:auto;font-size:14px}code{font-family:ui-monospace,Consolas,monospace}.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}.flow span{background:var(--accent2);border:1px solid #c3dbc9;padding:8px 12px;border-radius:9px;font-size:14px;font-weight:650}.flow i{font-style:normal;color:var(--accent)}details{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:12px 0}summary{cursor:pointer;color:var(--accent);font-weight:700}details[open] summary{margin-bottom:10px}.example{border-left:3px solid #d6a054;padding-left:16px;margin:15px 0}.lab{background:#f1f7f2;border:1px solid #c7dfd0;border-radius:12px;padding:17px;margin:18px 0}.lab h3{margin:0 0 9px}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.controls label{font-size:13px;font-weight:650;color:var(--muted);flex:1;min-width:100px}.controls input,.controls select,.controls textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #bacfc1;color:var(--ink);background:#fff;display:block}.controls textarea{min-height:75px;resize:vertical}.lab-result{margin-top:12px;overflow:auto;font-size:14px}.gantt{display:flex;overflow:auto;padding-bottom:5px;gap:2px}.gantt .seg{min-width:38px;background:#d4e9d9;padding:6px 8px;border-radius:5px;text-align:center;border:1px solid #b9d1bf;line-height:1.3}.seg small{display:block;font-size:11px}.quiz{border-top:1px solid var(--line);padding-top:13px;margin-top:22px}.quiz h3{margin:0 0 7px}.quiz-item{padding:11px 0;border-bottom:1px solid var(--line)}.quiz-item:last-child{border-bottom:0}.options{display:flex;flex-wrap:wrap;gap:7px}.options button{text-align:left;font-weight:500;font-size:14px}.options .correct{background:#d9f2d8;border-color:#4b9b5d;color:#164c28}.options .incorrect{background:#ffebe6;border-color:#d79386;color:#9a3523}.feedback{font-size:14px;margin-top:7px;color:var(--muted)}.hide{display:none!important}.muted{color:var(--muted)}.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.checklist a{background:var(--accent2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:14px}.footer{text-align:center;font-size:13px;color:var(--muted);margin-top:30px}.mobile-menu{display:none}.shortcuts{display:flex;gap:7px;flex-wrap:wrap}.shortcuts a{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+@media(max-width:850px){.layout{display:block}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:15px}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar .brand small,.sidebar .back{display:none}.progress{margin-top:10px}.main{padding:18px 15px 55px}.hero{padding:24px}.chapter{padding:20px 16px}.chapter-head h2{font-size:22px}.summary{gap:7px}.metric{padding:11px}.metric strong{font-size:22px}.checklist{grid-template-columns:1fr}}
+@media print{.sidebar,.done,.lab button,.hero-links,.options{display:none!important}.layout{display:block}.main{padding:0;max-width:none}.chapter{box-shadow:none;break-inside:auto}.hero{color:black;background:white;border:1px solid #ccc}.hero p,.eyebrow{color:black}details{break-inside:avoid}}
+</style></head><body>
+<div class="layout"><aside class="sidebar"><div class="brand">OS / 操作系统<small>期末复习手册</small></div><a class="back" href="./index.html">‹ 返回课程主页</a><div class="progress"><b id="progressLabel">复习进度 0/12</b><div class="track"><div class="bar" id="progressBar"></div></div><div class="muted" id="quizProgress">自测 0/0</div></div><input class="search" id="search" placeholder="搜索，例如 银行家、PV、缺页" aria-label="搜索知识点"><nav id="nav"></nav><button id="reset" style="margin-top:16px;font-size:12px">清除本机学习记录</button></aside>
+<main class="main"><header class="hero" id="top"><div class="eyebrow">OPERATING SYSTEMS</div><h1>操作系统原理复习</h1><p>从 CPU 为什么需要内核开始，把进程、资源、调度、内存、设备与文件系统串起来。先理解，再做题，最后用自测查漏补缺。</p><div class="hero-links"><a href="#c4">开始进程与 PV</a><a href="#exam" class="secondary">考前速查</a><a href="#c6" class="secondary">算法练习</a></div></header>
+<div class="summary"><div class="metric"><strong>9 章</strong><span>第 1–9 章与前言</span></div><div class="metric"><strong>4 类</strong><span>可交互计算算法</span></div><div class="metric"><strong>2 份</strong><span>缺失课件另作补充</span></div></div>
+<div class="note"><b>复习范围：</b>依据上传的 14 份文件整理，包括 ARM 裸机 PDF、实际为 ZIP 的 ARM 源码、Linux 旧版 PPT，以及设备算法与进程补充课件。未提供的《简单OS详解》《CPU特权模式切换详解》仅按已有课件、源码和通用原理补充，不代表教师原文。以下重点来自课件小结与常见题型，不是教师划定的考试范围。</div>
+<div id="searchInfo" class="note hide"></div>
+<section class="chapter" id="c1" data-num="01" data-title="绪论"><div class="chapter-body">
+<p class="source">前言、第一章绪论</p>
+<h3>1. 操作系统是什么？</h3><p>操作系统（OS）是管理计算机硬件和软件资源、控制程序执行并提供服务的系统软件。它在硬件和应用之间。应用不必自己控制每一个磁盘寄存器，而是调用 OS 来读写文件。OS 也可理解为把裸机扩展成更易使用的虚拟机器。</p>
+<table><thead><tr><th>资源管理</th><th>管理对象</th><th>典型工作</th></tr></thead><tbody><tr><td>处理机管理</td><td>CPU</td><td>进程创建、调度、同步互斥</td></tr><tr><td>主存管理</td><td>内存</td><td>分配、地址转换、保护、虚拟存储</td></tr><tr><td>设备管理</td><td>I/O设备</td><td>分配、缓冲、驱动</td></tr><tr><td>文件管理</td><td>外存中的信息</td><td>目录、存储、访问、保护</td></tr></tbody></table>
+<h3>2. 操作系统的发展</h3><table><thead><tr><th>类型</th><th>原理</th><th>理解重点</th></tr></thead><tbody><tr><td>手工操作</td><td>用户独占机器，人工装程序</td><td>CPU 等待人工，利用率低</td></tr><tr><td>批处理</td><td>集中提交作业；联机由主机处理输入输出，脱机由其他机器辅助</td><td>减少人工干预，不强调即时交互</td></tr><tr><td>多道批处理</td><td>多个作业同时驻留内存，某个等待 I/O 时运行另一个</td><td>提高 CPU 和设备利用率，必须有保护和调度</td></tr><tr><td>分时</td><td>轮流给用户/进程时间片</td><td>多路性、交互性、及时性、独立性</td></tr><tr><td>实时</td><td>在规定时限内处理事件</td><td>硬实时不得错过关键期限；软实时容忍部分超时</td></tr><tr><td>嵌入式、PC、网络、分布式</td><td>面向不同设备、用户与资源分布</td><td>分布式强调多个节点协作，网络OS强调联网与资源共享</td></tr></tbody></table>
+<h3>3. 四个基本特征</h3><ul><li><b>并发：</b>多个程序在同一时间段推进。单核交替运行是并发，多核同时执行是并行。</li><li><b>共享：</b>多个进程共同使用资源；可互斥共享或同时共享。</li><li><b>虚拟：</b>把物理资源抽象为多个逻辑资源，例如时间片形成虚拟CPU、虚拟内存扩大地址空间。</li><li><b>不确定性（异步性）：</b>并发程序的执行顺序及完成时间不固定。</li></ul>
+<details><summary>简答题：多道程序为何能提高 CPU 利用率？</summary>单道程序等待 I/O 时 CPU 可能闲置。多道程序同时驻留内存，OS 保存等待作业的状态并调度另一个就绪进程，CPU 与 I/O 设备可以重叠工作，所以提高资源利用率和吞吐量。如果没有合适的就绪进程，CPU仍可能闲置。</details>
+</div><div class="quiz" data-q='[["单核 CPU 交替执行 A、B 属于什么？",["并行","并发","独占"],1,"在同一时间间隔推进是并发，不要求物理同时执行。"],["实时操作系统最核心的要求是？",["吞吐量最大","按规定时限响应","文件数量最多"],1,"实时系统强调 deadline。"]]'></div></section>
+
+<section class="chapter" id="c2" data-num="02" data-title="硬件基础与内核"><div class="chapter-body">
+<p class="source">第二、三章 PDF 前半：CPU 特权级、中断、时钟、DMA、内核结构、启动</p>
+<h3>1. CPU 两种工作状态</h3><p>CPU 的工作状态是硬件维护的权限级别，不是用户账号的管理员身份。用户态只允许访问被许可的资源；管态（核态/特权态）能够执行控制中断、配置存储保护和设备等特权操作。这样应用程序出错时，不至于随意破坏其他程序和内核。</p>
+<table><tr><th>用户态</th><th>核态</th></tr><tr><td>运行普通应用；不能任意进行 I/O、改变特权寄存器或访问内核内存</td><td>运行内核；执行受保护的操作、处理中断、管理资源</td></tr><tr><td>系统调用、异常、外部中断可触发受控进入内核</td><td>通过专用返回机制恢复原模式和执行现场</td></tr></table>
+<h3>2. 中断分类和处理步骤（重点）</h3><p>中断是让 CPU 暂停当前执行、处理事件、在适当时恢复执行的机制。广义中断包括外部 IRQ、同步异常和系统调用。向量中断利用中断号（向量号）在中断向量表中找到处理程序的入口。</p>
+<table><tr><th>类别</th><th>触发来源</th><th>例子</th></tr><tr><td>外部中断 IRQ</td><td>外部硬件、与当前指令执行异步</td><td>定时器、键盘、I/O 完成</td></tr><tr><td>异常 Exception</td><td>由当前指令同步触发</td><td>除零、缺页、非法指令</td></tr><tr><td>系统调用 Syscall / 自陷</td><td>应用主动执行受保护入口指令</td><td>read、write、fork</td></tr></table>
+<div class="flow"><span>用户程序</span><i>›</i><span>硬件保存关键状态 / 切换入口</span><i>›</i><span>内核保护现场</span><i>›</i><span>处理中断</span><i>›</i><span>恢复现场和返回</span></div>
+<p><b>PSW</b> 描述程序执行状态，如指令位置、处理机状态、条件标志和中断屏蔽情况（不同架构分布在不同寄存器中）。中断进入主要由硬件执行，保存关键返回信息并转移到入口；处理程序再保存通用寄存器等。中断返回恢复必要状态。如果调度了其他进程，原进程可能稍后才继续运行。IRQ 通常在指令边界响应；异常的返回地址需依类型判断。</p>
+<p>中断装置将多个信号记录于请求寄存器 IRR，经优先级及屏蔽判定后通知 CPU；CPU 获知向量号并进入对应处理程序。屏蔽中断可以暂时推迟部分外部中断，不等于所有异常都能屏蔽。</p>
+<h3>3. 时钟与 DMA</h3><ul><li><b>PIT</b> 可编程间隔定时器，计数到期产生时钟中断，用于调度、时间片、计时等；可按模式周期或单次触发。</li><li><b>RTC</b> 实时时钟，记录日历时间，常有电池维持。<b>TSC</b> 时间戳计数器用于测量经过的时间，具体频率和特性依 CPU。</li><li><b>DMA</b>：CPU 初始化传输方向、起始地址、长度等，DMA 控制器搬运设备与主存间的数据，完成后通知 CPU。相比程序查询，CPU 无需逐字节参与。</li></ul>
+<h3>4. 内核结构与虚拟机</h3><table><tr><th>结构</th><th>实现与特点</th></tr><tr><td>单内核</td><td>多数服务在内核态，以函数调用完成，速度较快；模块出错可能影响整个系统。Linux 属于模块化单内核。</td></tr><tr><td>微内核</td><td>内核保留核心机制（调度、IPC等），更多服务由独立进程完成，通过消息传递请求，便于隔离，但通信有额外开销。</td></tr></table><p>课程的微内核示例包含 Windows 的历史 NT 架构表达；现代 Windows 通常描述为混合内核。OS虚拟机可以指操作系统在裸机硬件指令之外提供扩展服务接口，也可以指虚拟化软件构造多个隔离执行环境来运行各自操作系统，注意两种语境。</p>
+<h3>5. 系统生成与启动</h3><p>系统生成：依据具体机器及需求选择配置内核和设备模块，形成可运行系统。启动：把必要的内核装入主存，建立执行环境并初始化资源。</p>
+<div class="flow"><span>上电/复位</span><i>›</i><span>固件自检</span><i>›</i><span>Bootloader</span><i>›</i><span>加载内核</span><i>›</i><span>初始化中断/内存/设备</span><i>›</i><span>首个用户进程</span></div>
+<p>x86 的 BIOS/UEFI 或 RISC-V 固件启动方式并不完全相同，关键思想都是由既有启动代码建立环境并移交控制权。PKE 是课件涉及的教学内核，启动具体顺序以实验平台为准。</p>
+<details><summary>简答题：系统调用一定会切换进程吗？</summary>不一定。系统调用阶段可以由同一个进程在内核态执行，处理完后返回用户态。只有系统调用阻塞、调度决策等情形才可能进行进程切换。特权模式切换和上下文切换是两个不同概念。</details>
+</div><div class="quiz" data-q='[["中断响应中切换到处理程序入口主要由谁完成？",["用户程序","硬件","编译器"],1,"硬件完成受保护的中断进入，内核进一步保护现场及处理。"],["DMA 完成一批数据搬运时 CPU 是否必须逐字节搬运？",["是","否"],1,"CPU 设置 DMA，设备与内存之间由 DMA 控制器传输。"],["除零属于？",["外部IRQ","同步异常","DMA"],1,"除零由当前指令触发。"]]'></div></section>
+
+<section class="chapter" id="c3" data-num="03" data-title="链接与系统调用"><div class="chapter-body"><p class="source">第二、三章 PDF 后半：程序链接、用户接口和系统调用</p>
+<h3>1. 程序怎么变成可以执行的文件</h3><div class="flow"><span>源代码</span><i>›</i><span>预处理/编译</span><i>›</i><span>汇编</span><i>›</i><span>目标文件</span><i>›</i><span>链接</span><i>›</i><span>装入运行</span></div>
+<p>目标模块可能引用其他模块的函数和变量，链接主要解决符号解析和重定位。装入是把可执行内容映射到运行地址空间。</p>
+<table><tr><th>静态链接</th><th>动态链接</th></tr><tr><td>链接时把需要的目标模块结合进可执行文件，运行时通常无需该静态库文件</td><td>装入时或运行时解析共享库的引用，多个程序可共享库的只读代码页</td></tr><tr><td>文件较大，库更新通常要重新链接</td><td>文件较小；依赖库版本与装入机制</td></tr></table>
+<h3>2. 用户接口</h3><p>操作界面包括批处理 JCL作业控制语言、联机键盘命令（Shell）、图形界面。程序接口是系统调用。Shell 自身就是程序，它分析用户命令，再调用系统功能，例如启动子进程。</p>
+<h3>3. 系统调用与库函数</h3><p>系统调用是程序通过规定接口请求内核服务。一般库函数通常直接在用户态执行；某些库函数封装一个或多个系统调用（例如 libc 的 read）；有些 C 库函数完全不需要内核，例如通常的 strlen。</p>
+<div class="flow"><span>用户程序 / 库包装</span><i>›</i><span>传参数及系统调用号</span><i>›</i><span>syscall / trap</span><i>›</i><span>内核检查并查调用表</span><i>›</i><span>执行内核服务</span><i>›</i><span>返回结果</span></div>
+<p>调用控制程序完成现场保存、系统调用号合法性检查、参数合法性与权限验证、服务分派、结果返回并恢复现场。旧版 x86 Linux 的例子使用 <code>int 0x80</code>，现代平台可使用不同的进入机制（如 x86-64 syscall），不要混用各架构的寄存器约定。</p>
+<table><tr><th>接口</th><th>用途</th></tr><tr><td>fork / exec / waitpid / exit</td><td>创建进程 / 替换程序映像 / 等待子进程 / 结束</td></tr><tr><td>open / read / write / close / lseek</td><td>打开 / 读 / 写 / 关闭 / 改变文件偏移</td></tr><tr><td>getpid / getuid / kill</td><td>获得进程号 / 用户号 / 发送信号</td></tr><tr><td>mkdir / stat / link / unlink</td><td>建目录 / 获取属性 / 建硬链接 / 删除目录项</td></tr></table>
+<details><summary>简答题：系统调用和普通函数调用区别</summary>系统调用通常进入内核态，通过硬件受保护指令以及 OS 入口进行分派，内核验证参数和权限。普通函数调用通常只通过程序的调用指令跳转，不改变 CPU 特权级。系统调用有额外的现场保护、验证与返回开销。</details>
+</div><div class="quiz" data-q='[["哪个调用不必然进入内核？",["read系统调用","strlen库函数","fork系统调用"],1,"strlen 一般是用户态计算。"],["动态链接主要优点是？",["每个程序内复制全部库代码","共享库可被多个程序使用","不需要符号解析"],1,"共享库在装入或运行时链接。"]]'></div></section>
+
+<section class="chapter" id="c4" data-num="04" data-title="进程、同步与互斥"><div class="chapter-body"><p class="source">第四章 93 页，重点见课件末尾小结；另有第四章 aux 补充</p>
+<h3>1. 从程序到进程</h3><p>程序是静态的指令和数据；进程是程序的一次动态执行，含程序、数据和 PCB（进程控制块），是资源分配的重要单位。一个程序可以有多个进程。顺序程序具有顺序性、封闭性、可再现性；并发程序失去完全封闭性，可能产生时间相关的错误，例如两进程同时修改共享变量。</p>
+<h3>2. 三态模型（必会画）</h3>
+<div class="table-wrap"><table><tr><th>原状态</th><th>事件</th><th>新状态</th></tr><tr><td>就绪</td><td>获得CPU</td><td>运行</td></tr><tr><td>运行</td><td>时间片耗尽/被抢占</td><td>就绪</td></tr><tr><td>运行</td><td>等待 I/O、信号或资源</td><td>阻塞</td></tr><tr><td>阻塞</td><td>等待事件发生</td><td>就绪</td></tr></table></div>
+<svg viewBox="0 0 600 220" width="100%" role="img" aria-label="就绪运行阻塞状态转换图"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#176e58"/></marker></defs><g fill="#e4f3e9" stroke="#176e58" stroke-width="1.5"><rect x="35" y="35" width="140" height="55" rx="9"/><rect x="425" y="35" width="140" height="55" rx="9"/><rect x="230" y="155" width="140" height="50" rx="9"/></g><g fill="#162d2b" font-size="17" font-weight="bold" text-anchor="middle"><text x="105" y="68">就绪</text><text x="495" y="68">运行</text><text x="300" y="185">阻塞</text></g><g stroke="#176e58" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M175 46 L425 46"/><path d="M425 78 L175 78"/><path d="M495 90 C490 146 420 180 370 180"/><path d="M230 180 C170 180 105 146 105 90"/></g><g font-size="14" fill="#176e58" text-anchor="middle"><text x="300" y="37">调度</text><text x="300" y="99">时间片 / 抢占</text><text x="482" y="145">等待事件</text><text x="119" y="145">事件完成</text></g></svg>
+<p>阻塞不能直接变运行，先就绪再获得 CPU。就绪进程缺少的是 CPU，不是等待的 I/O 资源。完整模型还包括新建、终止及（某些教材）挂起状态。状态队列由 PCB 连接。</p>
+<h3>3. PCB 与进程控制</h3><p>PCB 是 OS 识别及管理进程的依据。常见内容：PID、状态、优先级、CPU 寄存器与 PC、地址空间信息、资源、父子关系、队列指针。创建原语分配 PCB 和资源并入就绪队列；撤销原语回收资源、从队列摘除；等待原语保护现场并插入等待队列；唤醒原语将满足条件的进程移到就绪队列。</p>
+<p><b>原语</b> 是不可分割的操作，通常使用适当同步/硬件原子机制实现，单核环境可在短临界区内屏蔽中断。上下文切换是保存旧任务现场、恢复新任务现场。</p>
+<h3>4. 临界资源、临界区、同步与互斥</h3><p>临界资源是同一时刻只允许一个进程访问的资源，如一个打印机或共享计数器。访问它的程序段叫临界区。互斥要求临界区不能同时执行；同步要求多个进程在特定时间顺序上配合。比如生产者先放货，消费者才能取货。</p>
+<pre>int x = 0;
+A: read x → 加1 → write x；
+B: read x → 加1 → write x；
+// 如果两进程都先读取0，最终可能得到1而不是2。</pre>
+<p>临界区管理应满足空闲让进、忙则等待、有限等待，并尽量让权等待。锁的检查和上锁必须原子化，否则两个进程可能都看见锁是空闲的。</p>
+<h3>5. 信号量（课件称信号灯）与 P/V 原语</h3><p>信号量是用于协调进程的计数变量及等待队列，只应由原子操作改变。采用课程常见带负值的模型：</p>
+<pre>P(S): S = S - 1; if S &lt; 0: 阻塞并加入S等待队列
+V(S): S = S + 1; if S &lt;= 0: 唤醒S队列中的一个等待者</pre>
+<p>初值为资源数，S 大于零时表示可用资源数；S 小于零时绝对值表示等待者数（按此模型）。互斥信号量初值为 1；同步信号量通常初值为 0，等待一个还没有发生的事件。某些API不使用负数存储方式，应按题目定义。</p>
+<h4>互斥模板</h4><pre>semaphore mutex = 1;
+进程A、B都执行：
+P(mutex);
+    临界区;
+V(mutex);</pre>
+<h4>前驱关系（事件先后）</h4><p>若 A、B 完成后 C 才能开始，则分别设 sA、sB 为0。A 完成后 V(sA)，B 完成后 V(sB)，C 开始前 P(sA); P(sB)。每条独立的前驱约束可用一个同步信号量表达。</p>
+<h3>6. 生产者与消费者（必须能默写）</h3><p>有 N 个缓冲区。empty=N 表示空位，full=0 表示产品数，mutex=1 保护缓冲区。先等待对应资源，再拿互斥锁。</p>
+<pre>semaphore empty=N, full=0, mutex=1;
+Producer:                       Consumer:
+while(true) {                   while(true) {
+  produce();                      P(full);
+  P(empty);                       P(mutex);
+  P(mutex);                       get();
+  put();                          V(mutex);
+  V(mutex);                       V(empty);
+  V(full);                        consume();
+}                               }</pre>
+<div class="warning"><b>易错：</b>把 P(mutex) 放在 P(empty) 前会在缓冲区满时制造死锁风险，生产者持锁等待空位，而消费者拿不到锁就无法取货。单缓冲合作进程是 N=1 的简化。</div>
+<h3>7. 读者与写者</h3><p>多个读者可以同时读；写者必须独占。读者优先解法让第一个读者拿写锁，最后一个释放，中间的读者只需维护读者计数。</p><pre>semaphore mutex=1, rw=1; int count=0;
+Reader:
+  P(mutex); count++;
+  if (count==1) P(rw);
+  V(mutex);
+  read();
+  P(mutex); count--;
+  if (count==0) V(rw);
+  V(mutex);
+Writer:
+  P(rw); write(); V(rw);</pre>
+<p>读者持续进入可能导致写者饥饿。写者优先可增设读者入口门：第一个等待写者关闭入口，最后一个写者打开；用写者计数锁和读者计数锁分别保护计数。公平版本也可增加服务队列，使新来的读者不能越过等待中的写者（依赖公平唤醒策略）。</p>
+<h3>8. 进程通信与线程</h3><p>通信方式包括直接消息（send/receive）、间接消息（信箱）、共享存储和管道。共享内存传输效率高，但仍要同步。线程是 CPU 调度的执行单位（多线程系统中），有独立栈、PC、寄存器及状态；同进程的线程共享地址空间、文件等资源，创建切换一般比进程轻，但一个线程的破坏可能影响同进程其他线程。</p>
+<details><summary>练习：信号量初值3，连续5次P，没有V；之后执行2次V。</summary>前3次 P 成功；第4和5次 P 阻塞，S=-2。第1次 V 后 S=-1，唤醒一人；第2次 V 后 S=0，再唤醒一人。此时没有额外可用资源，也没有等待者。</details>
+</div><div class="quiz" data-q='[["运行中进程时间片耗尽转入什么状态？",["阻塞","就绪","终止"],1,"仍具备运行条件，只是在等待CPU。"],["互斥信号量一般初值为？",["0","1","N"],1,"一次只允许一个进程进入临界区。"],["生产者P操作正确顺序？",["P(mutex) 后 P(empty)","P(empty) 后 P(mutex)","P(full) 后 P(mutex)"],1,"先等空缓冲区，再进入互斥临界区。"],["A、B 完成后 C 才执行，信号量初值通常？",["1","0","2"],1,"未发生的前驱完成事件用初值0。"]]'></div></section>
+
+<section class="chapter" id="c4aux" data-num="04+" data-title="Linux 并发编程"><div class="chapter-body"><p class="source">第四章 aux：创建进程、线程、等待终止、System V信号量、共享内存</p>
+<h3>1. fork / exec / wait</h3><p><code>fork()</code> 创建子进程，两者从 fork 后继续。父进程返回子进程 PID，子进程返回0，失败返回-1。通常使用写时复制：共享只读页，写入时复制。<code>exec</code> 系列替换当前进程映像，不创建新进程且正常成功不返回。<code>wait/waitpid</code> 收集退出状态并回收子进程残余信息。</p>
+<pre>pid_t p = fork();
+if (p == 0) { /* child */ execl("/bin/echo","echo","child",NULL); _exit(1); }
+else if (p &gt; 0) { waitpid(p,NULL,0); /* parent */ }</pre>
+<p>连续 n 次无条件 fork 且均成功，执行该语句的所有进程继续 fork 时总数为 2ⁿ（包括最初的进程）；如果存在 if 分支，则按进程树逐个判断。输出先后没有保证，除非引入同步。</p>
+<h3>2. 线程与信号量接口</h3><p><code>pthread_create</code> 启动线程，<code>pthread_join</code> 等待并回收可连接线程，<code>pthread_exit</code> 退出当前线程。不同线程共享全局变量，所以访问可变共享数据需要互斥锁或信号量。</p>
+<table><tr><th>System V IPC</th><th>含义</th></tr><tr><td>semget(key,nsems,flags)</td><td>创建或访问一组信号量，返回 ID</td></tr><tr><td>semctl(id,num,cmd,...)</td><td>控制信号量，SETVAL 初始化，IPC_RMID 删除</td></tr><tr><td>semop(id,ops,nops)</td><td>原子执行信号量操作数组；sem_op=-1 对应P，+1 对应V</td></tr><tr><td>shmget / shmat</td><td>建立或获取共享内存段 / 映射到进程地址空间</td></tr><tr><td>shmdt / shmctl</td><td>解除映射 / 管理共享段（IPC_RMID标记删除）</td></tr></table>
+<p>同一 key 并不等于同一地址；多个进程可映射同一共享内存到不同的虚拟地址。共享内存中保存指针时必须注意地址差异。</p><details><summary>代码题：父进程调用 fork 两次，最多几个进程？</summary>若两次成功，第一次产生 2 个进程，两者各执行第二次 fork，最终共 4 个进程，其中 3 个新建子进程。</details>
+</div><div class="quiz" data-q='[["fork 成功，子进程返回值为？",["父进程PID","0","-1"],1,"父进程收到子进程PID，子进程收到0。"],["exec 的主要作用是？",["新建进程","替换当前进程的程序映像","等待子进程"],1,"exec 不新增进程。"]]'></div></section>
+
+<section class="chapter" id="c5" data-num="05" data-title="资源分配与死锁"><div class="chapter-body"><p class="source">第五章资源分配与调度，含死锁与银行家算法</p>
+<h3>1. 资源分配</h3><p>OS 用资源描述器、资源信息块记录资源类型、数目、状态、占有者和申请队列。静态分配在运行前一次获得全部所需资源，降低死锁风险但浪费资源；动态分配随运行请求和释放，利用率较高但必须防范死锁。虚拟资源利用共享技术让进程感觉独占，如 SPOOLing 虚拟打印机。调度策略包括先来先服务、优先级、面向专用设备的策略（例如磁盘移臂和旋转调度）。</p>
+<h3>2. 死锁的四个必要条件（必背）</h3><p>一组进程互相等待对方占有的资源，导致大家都无法继续执行。</p>
+<ol><li><b>互斥：</b>资源一次只供一个进程使用。</li><li><b>请求并保持：</b>已经占有资源，同时继续等待其他资源。</li><li><b>不剥夺：</b>资源不能被强制取走，只能由占有者释放。</li><li><b>循环等待：</b>存在进程等待资源所构成的循环。</li></ol>
+<p>饥饿是个别进程长期得不到资源，其他进程仍能运行；活锁是进程一直采取行动却无法推进。资源分配图中，进程到资源是请求边，资源实例到进程是分配边。单实例资源中有环意味着死锁；多实例有环不一定死锁。</p>
+<div class="flow"><span>P1 占 R1</span><i>›</i><span>等待 R2</span><i>›</i><span>P2 占 R2</span><i>›</i><span>等待 R1</span></div>
+<h3>3. 死锁的处理策略</h3><table><tr><th>方法</th><th>核心</th><th>典型例子</th></tr><tr><td>预防</td><td>破坏四个必要条件中的一个</td><td>一次性申请全部，按资源编号递增获取，允许某类资源被剥夺</td></tr><tr><td>避免</td><td>每次申请先测试安全性</td><td>银行家算法</td></tr><tr><td>检测与解除</td><td>允许发生，检测后恢复</td><td>化简资源分配图；撤销/回退进程或剥夺资源</td></tr></table>
+<h3>4. 银行家算法（必会计算）</h3><p>Available 为可用资源，Max 是最大请求，Allocation 是已分配，Need=Max−Allocation（课件记作 demand）。安全序列是存在至少一种完成顺序，使每一进程都能在前面完成并释放资源后得到剩余需求。</p>
+<div class="formula">Need = Max - Allocation
+Available = Total - 各进程 Allocation 的列和
+安全性：Work = Available，Finish[i] = false
+找某个尚未完成且 Need[i] ≤ Work（每一类资源分别比较）
+模拟完成：Work = Work + Allocation[i]，Finish[i] = true
+重复，直到全部完成或再也找不到满足条件的进程</div>
+<p>新请求 Request：先检查 Request≤Need、Request≤Available；若满足，临时分配 Available−Request、Allocation+Request、Need−Request，再做安全性检查。安全才正式分配，否则还原。不可把不安全状态直接等同于已经死锁。</p>
+<div class="example"><b>课件同型例：</b>资源总数10，P最大8已占4，Q最大4已占2，R最大9已占2。剩余2。Need=(4,2,7)。先 Q 完成释放2，Work=4，再 P 完成释放4，Work=8，再 R 完成，故原状态安全。如果 P 或 R 单独再请求1，剩余1，三者在试分后都不满足，拒绝。如果 Q 请求1，剩余1而 Q 只需1，Q 完成后 Work=4，仍有 Q、P、R 安全序列，应允许。三个请求是分别相对原状态判断。</div>
+<div class="lab"><h3>银行家算法演算</h3><p class="muted">每行一个进程，每列一种资源；数字用空格隔开。默认是一个三资源例子。可填写进程编号（从0开始）及新请求。</p><div class="controls"><label>Available<input id="bankAv" value="3 3 2"></label><label>Max<textarea id="bankMax">7 5 3
+3 2 2
+9 0 2
+2 2 2
+4 3 3</textarea></label><label>Allocation<textarea id="bankAlloc">0 1 0
+2 0 0
+3 0 2
+2 1 1
+0 0 2</textarea></label></div><div class="controls"><label>申请进程（选填）<input id="bankPid" placeholder="例如 1"></label><label>Request（选填）<input id="bankReq" placeholder="例如 1 0 2"></label><button class="primary" id="runBank">判断安全性</button></div><div id="bankResult" class="lab-result" aria-live="polite"></div></div>
+<h3>5. 哲学家进餐</h3><p>五个人各需左右两根筷子，如果每人先抓左筷再等右筷，会循环等待。预防方法包括同取两根筷子、全局有序申请，或允许最多四人尝试拿筷子；避免方法为管理者审核申请。仅保证无死锁并不自动保证无饥饿，还需公平分配。</p>
+<details><summary>简答：安全状态与死锁的关系</summary>安全状态至少存在一个能够让所有进程顺利完成的资源分配序列，因此能够避免死锁。不安全状态不存在这样的保证，但当前未必已经死锁；死锁发生时一定处于不安全状态。</details>
+</div><div class="quiz" data-q='[["死锁预防的思想是？",["发现后终止进程","破坏至少一个必要条件","只计算平均时间"],1,"预防通过制度限制死锁的产生条件。"],["银行家算法属于？",["预防","避免","解除"],1,"试分配并判断安全性。"],["多实例资源分配图有环，必然已经死锁吗？",["必然","不必然"],1,"单实例情况下环足以判断；多实例需进一步化简。"]]'></div></section>
+
+<section class="chapter" id="c6" data-num="06" data-title="处理机调度"><div class="chapter-body"><p class="source">第六章处理机调度；第四章末尾调度部分</p>
+<h3>1. 两级调度</h3><p>作业调度（高级调度）从外存后备作业中选作业，分配必要资源、创建进程、完成后回收。JCB（作业控制块）记录作业类型、状态、资源请求分配等，是作业存在的标志。作业状态为后备、执行、完成。进程调度（低级调度）从内存就绪队列选进程。调度决定谁运行，分派将所选 PCB 投入运行。扩展概念：中级调度把暂不运行的进程换出/挂起，适时重新调入。</p>
+<h3>2. 性能指标（必背公式）</h3>
+<div class="formula">周转时间 T = 完成时刻 C - 提交时刻 A
+带权周转时间 W = T / 服务时间 B
+平均周转时间 = ΣT / n
+平均带权周转时间 = ΣW / n
+单次CPU任务的等待时间 = T - B
+响应时间（首次响应）= 第一次运行时刻 - 到达时刻
+HRRN 响应比 = (等待时间 + 服务时间) / 服务时间</div>
+<p>注意 HRRN 的响应比公式中的分子不是上述首次响应时间。吞吐量为单位时间完成任务数，CPU 利用率为忙碌时间占比。</p>
+<h3>3. 常用调度算法</h3>
+<table><tr><th>算法</th><th>选谁</th><th>优缺点</th></tr><tr><td>FCFS 先来先服务</td><td>在已到达任务中选最早到达者</td><td>简单公平，长任务可能拖累短任务</td></tr><tr><td>SJF 短作业优先（非抢占）</td><td>已到达的任务中服务时间最小</td><td>平均等待时间较好，长任务可能饿死</td></tr><tr><td>SRTF 最短剩余时间（扩展）</td><td>剩余服务时间最短，可抢占</td><td>短任务及时，切换开销较大</td></tr><tr><td>HRRN 高响应比优先</td><td>每次调度计算响应比，最大者运行</td><td>考虑等待和作业长度，缓解饥饿；计算开销较高</td></tr><tr><td>优先数调度</td><td>最高优先级的就绪进程</td><td>静态或动态；有抢占或非抢占；注意数字大小和优先级关系</td></tr><tr><td>RR 时间片轮转</td><td>队首运行最多一个时间片，用完未结束入队尾</td><td>响应公平；片太小开销大，太大趋近 FCFS</td></tr><tr><td>多级反馈</td><td>新进程进入高优先队列，耗尽时间片降级，高队列先执行</td><td>兼顾交互和长任务，常需提升机制避免饥饿</td></tr></table>
+<p>课程示例高优先就绪队列时间片100ms，低优先队列500ms。I/O等待完成的进程进入高优先队列，运行中用完时间片的进程进入低优先队列，因此照顾 I/O 密集型进程。经典 UNIX 示例优先数越小，优先级越高，<code>p_pri=min(127,p_cpu/16+p_nice+PUSER)</code>，PUSER=100，CPU使用统计按时钟不断增长并衰减，使 CPU 密集型进程的优先级相对下降。课件为历史教学模型，不等于现代 Linux。</p>
+<h3>4. 做题步骤</h3><ol><li>按到达时间列出进程，并确定调度算法、是否抢占、时间片等条件。</li><li>从最早到达时刻画甘特图，每逢完成、新任务到达（抢占算法）或时间片结束时更新就绪队列。</li><li>标出每个任务最后完成时刻，算周转及带权周转并取平均。</li></ol>
+<div class="example"><b>例：</b>任务 A(0,5)，B(1,2)，C(2,1)，D(4,3)，括号内为（到达，服务）。FCFS 的执行顺序 A 0–5、B 5–7、C 7–8、D 8–11，周转分别5、6、6、7，平均6；SJF 为 A 0–5、C 5–6、B 6–8、D 8–11，周转5、7、4、7，平均5.75。SJF 开始时不能选择还没到达的短任务。</div>
+<div class="lab"><h3>CPU 调度计算器</h3><p class="muted">每行输入任务名、到达时刻、执行时长（非负整数与正整数）。同一时刻到达按输入顺序；RR 时间片结束时，新到达任务先入队，再将未完成任务入队。忽略切换开销。</p><div class="controls"><label>任务列表<textarea id="cpuInput">A 0 5
+B 1 2
+C 2 1
+D 4 3</textarea></label><label>算法<select id="cpuAlg"><option>FCFS</option><option>SJF</option><option>HRRN</option><option>RR</option><option>SRTF</option></select></label><label>RR 时间片<input id="cpuQ" type="number" value="2" min="1"></label><button id="runCPU" class="primary">演算</button></div><div class="lab-result" id="cpuResult" aria-live="polite"></div></div>
+<details><summary>易错题：RR 时间片是否就是进程的执行时间？</summary>不是。时间片只是一次最多占用 CPU 的时长。进程如果提前结束或主动阻塞，会提前让出 CPU。课件 T=N×q 表示固定数量进程轮转的一轮时间的简化估算，不是所有任务的精确首次响应时间。</details>
+</div><div class="quiz" data-q='[["到达2、完成10、服务时间4，带权周转为？",["2","8","2.5"],0,"(10-2)/4=2。"],["SJF在时刻0只有A到达，后来更短的B到达，非抢占SJF是否立即换B？",["立即换","不立即换"],1,"非抢占需要等当前任务完成。"],["RR时间片很大时近似什么算法？",["FCFS","LRU","SSTF"],0,"每个进程通常一次就执行完，趋近FCFS。"]]'></div></section>
+
+<section class="chapter" id="c7" data-num="07" data-title="主存与虚拟存储"><div class="chapter-body"><p class="source">第七章主存管理，重点：地址换算、分区、分页、页面置换、段页式</p>
+<h3>1. 虚实分离与地址映射</h3><p>逻辑地址是程序看到的地址（相对或虚拟地址），物理地址是主存的实际地址。地址空间是所有可能逻辑地址的集合。虚实分离允许程序不必固定放在某一物理位置。静态重定位在装入时进行，之后不能任意移动；动态重定位运行时由硬件（如 MMU）转换，OS设置映射关系。主存管理还负责分配回收、扩充和保护。</p>
+<p>基址和限长保护：若 0 ≤ 逻辑地址 &lt; 限长，则物理地址=基址+逻辑地址，否则越界异常；上下界保护直接核对实际访问地址是否位于合法范围。</p>
+<h3>2. 分区管理</h3><p>固定分区可能产生内部碎片（分配块内剩余）；动态分区按需要从空闲区中切出一段，回收时检查相邻空闲区能否合并。空闲链表记录起址、长度、链接。动态分区通常产生外部碎片（散落空闲区总量够但无足够连续空间），可紧凑搬移，需要动态重定位。</p>
+<table><tr><th>策略</th><th>选择</th><th>特点</th></tr><tr><td>首次适应 FF</td><td>按地址排序，第一个足够大的空闲区</td><td>查找快，低地址区易形成零散空间</td></tr><tr><td>最佳适应 BF</td><td>满足要求的最小空闲区</td><td>剩余空间小，但可能留下许多小碎片</td></tr><tr><td>最坏适应 WF</td><td>最大的空闲区</td><td>剩余通常较大，但可能消耗大型空闲区</td></tr></table>
+<div class="example">空闲区按地址为 100、500、200、300 KB，请求 212 KB。FF 选500，BF选300，WF选500；分配后所选区分别剩288、88、288 KB。连续若干请求必须每次更新空闲区再选。</div>
+<h3>3. 分页与地址转换（大题）</h3><p>逻辑空间按固定大小分成页（page），物理内存分成相同大小的页框（frame）。页表记录页号到页框号的对应关系以及权限、有效状态等。分页允许一个程序的页分散到不连续页框中，不产生外部碎片，但最后一页可能有内部碎片。</p>
+<div class="formula">页大小 L = 2^k 字节，页内偏移占 k 位
+页号 p = floor(逻辑地址 A / L)
+页内偏移 d = A mod L
+物理地址 = 页框号 f × L + d</div>
+<div class="flow"><span>逻辑地址 [页号 p | 偏移 d]</span><i>›</i><span>查页表 / TLB 得 f</span><i>›</i><span>物理地址 [页框 f | 偏移 d]</span></div>
+<p><b>例：</b>页大小1KB=1024B，逻辑地址4099，页号4、偏移3。页表给出页4对应物理页框7，则物理地址7×1024+3=7171。若地址长度16位，偏移占10位，页号占6位。位数取决于地址宽度与页大小，不是由某个地址数值的最短二进制表示决定。</p>
+<p>页表基址 PTBR 指向页表，长度寄存器可检查页号越界。TLB（快表/联想存储器）缓存近期页表项，命中直接获得页框，未命中要查询页表。单级页表且内存访问耗时 m、TLB 查找耗时 t、命中率 h，串行模型有效访问时间 <code>h(t+m)+(1-h)(t+2m)</code>，忽略缺页与其他开销；题目可能假设查询与访问并行，因此按题设。</p>
+<div class="lab"><h3>地址换算小工具</h3><div class="controls"><label>逻辑地址（十进制）<input id="addrA" value="4099" type="number"></label><label>页面大小（字节）<input id="addrL" value="1024" type="number"></label><label>查到的页框号<input id="addrF" value="7" type="number"></label><button id="runAddr" class="primary">计算</button></div><div id="addrResult" class="lab-result" aria-live="polite"></div></div>
+<h3>4. 请求分页与缺页处理</h3><p>虚拟存储把程序的一部分放内存，其余保存在外存，按需调入。页表包含存在/有效位、外存位置、引用位、修改位（脏位）等。访问尚未驻留页时发生缺页异常，OS检查地址合法性，选空闲页框或进行置换，若淘汰页被修改则写回，读入需要的页，更新页表/TLB，重启引起缺页的指令。</p>
+<p>抖动（颠簸）是驻留页不足，进程频繁换页导致大部分时间用于分页 I/O。可降低多道程序度、按工作集分配足够页框。缺页不等于越界，缺页可能是合法访问，只是页面暂不在内存。</p>
+<h3>5. 页面置换算法</h3><table><tr><th>算法</th><th>淘汰谁</th><th>重点</th></tr><tr><td>OPT 最佳</td><td>未来最久才访问或不再访问的页</td><td>理论最佳，实际难预知未来，用作基准</td></tr><tr><td>FIFO</td><td>最早装入的页</td><td>命中不更新进入顺序；可能出现 Belady 异常（页框变多但缺页增加）</td></tr><tr><td>LRU</td><td>最久没有被访问的页</td><td>每次命中也更新访问时间；可用计数器/栈</td></tr><tr><td>Clock / LRU近似</td><td>扫描引用位，若为1清零并跳过；遇0置换</td><td>第二次机会；增强型结合修改位减少写回</td></tr></table>
+<p>缺页次数包括最初填满空闲页框时的缺页；置换次数不包括无须淘汰的初次装入。缺页率=缺页次数/访问次数。</p>
+<div class="example"><b>例题：</b>访问 1,2,3,1,4,2,5，3个页框。FIFO 第5次访问4淘汰1，第6次访问2命中，第7次访问5淘汰2，共5次缺页。LRU 第5次淘汰2，第6次淘汰3，第7次淘汰1，共6次缺页。LRU 不保证对每条序列都优于 FIFO，但具有栈性质，不出现 Belady 异常。</div>
+<div class="lab"><h3>页面置换逐步演算</h3><div class="controls"><label>访问序列<input id="pageRef" value="7 0 1 2 0 3 0 4 2 3 0 3 2"></label><label>页框数量<input id="pageFrames" type="number" value="3" min="1" max="20"></label><label>算法<select id="pageAlg"><option>FIFO</option><option>LRU</option><option>OPT</option><option>Clock</option></select></label><button id="runPage" class="primary">查看每一步</button></div><div id="pageResult" class="lab-result" aria-live="polite"></div></div>
+<h3>6. 分段与段页式</h3><table><tr><th>比较</th><th>分页</th><th>分段</th></tr><tr><td>划分</td><td>固定大小、物理管理方便</td><td>按程序逻辑模块、长短不一</td></tr><tr><td>地址结构</td><td>一维地址，可自动拆页号与偏移</td><td>二维（段号、段内地址），用户可见</td></tr><tr><td>碎片</td><td>内部碎片</td><td>外部碎片</td></tr><tr><td>保护/共享</td><td>以页为单位</td><td>按逻辑段较自然</td></tr></table>
+<p>段表项有段基址和段长；偏移必须小于段长，物理地址=段基址+偏移。段页式先分段再把每段分页，逻辑地址为段号、段内页号、页内偏移，通过段表找到该段页表，再通过页表查页框，最后拼接偏移；先做段和页合法检查。</p>
+<details><summary>练习：段2长度500B，基址2000，偏移499与500是否合法？</summary>499合法，物理地址2499；500越界，因为有效偏移是0到499。</details>
+</div><div class="quiz" data-q='[["页大小4KB，页内偏移多少位？",["10","12","16"],1,"4KB=4096=2的12次方字节。"],["命中时FIFO是否更新进入顺序？",["是","否"],1,"FIFO 按装入时间，而LRU命中会更新。"],["内存有多个不连续的小空闲区但不能满足大连续请求，这是？",["内部碎片","外部碎片"],1,"空闲总量可能足够但不连续。"],["段长100，偏移100是否有效？",["有效","越界"],1,"合法偏移从0到99。"]]'></div></section>
+
+<section class="chapter" id="c8" data-num="08" data-title="设备管理与磁盘算法"><div class="chapter-body"><p class="source">第八章设备管理 + 设备分配算法补充课件</p>
+<h3>1. 设备管理概念</h3><p>设备可按数据形式分为字符设备（字符流，如串口）和块设备（固定块，可随机寻址，如磁盘）；按使用方式分独享、共享和虚拟设备。设备管理目标是方便使用、提高利用率和 I/O 效率。设备控制块 DCB 记录类型、号、状态、请求队列、驱动入口等信息。设备独立性使用户用逻辑设备名而不是具体物理号，OS 通过逻辑设备描述器/映射表决定实际设备，程序无须随设备更换而修改。可分配同类多个设备或用不同类型设备提供兼容服务。</p>
+<h3>2. I/O 控制方式</h3><table><tr><th>方式</th><th>CPU参与</th></tr><tr><td>程序查询</td><td>不断轮询状态，等待后搬数据，效率低</td></tr><tr><td>中断驱动</td><td>设备就绪/完成产生中断，CPU 可先运行其他任务；通常CPU参与数据传输</td></tr><tr><td>DMA</td><td>CPU设置成块传输，DMA完成后中断通知</td></tr><tr><td>通道方式</td><td>专门的I/O处理部件按通道程序处理多项I/O操作</td></tr></table>
+<h3>3. 缓冲技术</h3><p>缓冲是把数据暂存于内存区域，缓解设备速度与 CPU 不匹配。单缓冲可以部分重叠 CPU 处理与下一次输入；双缓冲两个区域轮换，一边填充，一边消费；循环缓冲适合持续数据流；缓冲池由多个设备或进程共享。缓冲不保证消除等待。</p>
+<div class="flow"><span>设备填充缓冲 A</span><i>↔</i><span>CPU 处理缓冲 B</span><i>›</i><span>交换角色</span></div>
+<p>传统 UNIX 高速缓冲使用 b 链（按设备/块查找）与 av 链（空闲缓冲队列）。缓存首部有 dev、blkno、状态、指针等。分配/命中时置 BUSY 并从 av 链摘除；释放时清 BUSY、留在 b 链并送 av 链尾。需要空闲缓冲从 av 链首取，相当于对空闲缓冲实现 LRU。延迟写 DELWR 的脏缓冲在重新分配前需安排回写。预先缓存减少读设备次数，延迟发送合并写。</p>
+<h3>4. 设备分配和 SPOOLing</h3><p>独享分配给单个进程，直到释放；共享设备可由多个请求交替使用，如磁盘。虚拟分配利用磁盘充当缓冲，让多个应用感觉各有一个独享设备。SPOOLing（假脱机）依赖辅存、并发执行和输入/输出管理程序。</p>
+<div class="flow"><span>用户打印请求</span><i>›</i><span>磁盘输出井 / 队列</span><i>›</i><span>输出进程</span><i>›</i><span>真实打印机</span></div>
+<p>I/O 请求过程：用户进程发出系统调用，I/O 接口检查参数并定位逻辑设备，创建 IORB（请求块）并入队；设备处理程序取请求、启动 I/O、等待完成；中断处理程序响应设备后唤醒设备处理程序；完成数据传送、状态更新和唤醒等待用户进程。异步 I/O 则可由完成通知等机制返回。</p>
+<h3>5. 磁盘访问时间</h3>
+<div class="formula">总访问时间 Ta = 寻道 Ts + 旋转延迟 Tr + 数据传输 Tt
+Ts = m × n + s （m为每道移动时间，n磁道差，s启动耗时）
+平均旋转延迟 Tr = 60 / (2 × RPM) 秒
+Tt = b / (r × N) 秒，r 为每秒转数，N 每道字节数，b 传输字节数</div>
+<p>例 5400 rpm，每转约11.11 ms，平均旋转延迟5.56 ms。如果题目给定特定初始扇区而非平均值，则按实际旋转距离计算。</p>
+<h3>6. 磁盘磁头调度（大题）</h3><table><tr><th>算法</th><th>动作</th><th>特点</th></tr><tr><td>FCFS</td><td>按请求顺序访问</td><td>公平但移动可能很长</td></tr><tr><td>SSTF</td><td>每次选择离当前磁头最近的请求</td><td>平均寻道较短但远处请求可能饥饿</td></tr><tr><td>SCAN</td><td>按初始方向扫到物理端点再回扫</td><td>类似电梯</td></tr><tr><td>C-SCAN</td><td>只在一个方向服务，扫到端点后返回另一端，再继续</td><td>等待更均匀，返回移动是否计费要看题意</td></tr><tr><td>LOOK / C-LOOK</td><td>到该方向最远有请求的磁道才反向或跳转</td><td>不额外扫描无请求的端点</td></tr></table>
+<div class="warning"><b>课件口径提醒：</b>补充PPT叫 SCAN、CSCAN 的示例分别在183（最远请求点）反向/跳回14，实际计算类似 LOOK、C-LOOK。题目如果指定物理端点0与199，应按严格 SCAN/C-SCAN 处理；若要求按课件示例，则选 LOOK/C-LOOK 口径，并说明假设。返回距离是否计入也看题设。</div>
+<p>课件例：起点53，请求98、183、37、122、14、124、65、67。FCFS 总640；SSTF 顺序65、67、37、14、98、122、124、183，总236。向高磁道 LOOK 总299，C-LOOK 总322（计跳转）。若端点0–199，向高磁道严格SCAN 为331，严格 C-SCAN 为382（计返回）。平均寻道长度=总移动距离/请求数。</p>
+<div class="lab"><h3>磁盘调度计算器</h3><div class="controls"><label>请求序列<input id="diskRef" value="98 183 37 122 14 124 65 67"></label><label>当前磁头<input id="diskStart" type="number" value="53"></label><label>最大磁道号<input id="diskMax" type="number" value="199"></label></div><div class="controls"><label>算法<select id="diskAlg"><option>FCFS</option><option>SSTF</option><option>SCAN</option><option>C-SCAN</option><option>LOOK</option><option>C-LOOK</option></select></label><label>初始方向<select id="diskDir"><option value="up">向高磁道</option><option value="down">向低磁道</option></select></label><label>循环跳转距离<select id="diskJump"><option value="yes">计入</option><option value="no">不计入</option></select></label><button id="runDisk" class="primary">计算移动</button></div><div id="diskResult" class="lab-result" aria-live="polite"></div></div>
+</div><div class="quiz" data-q='[["5400rpm磁盘平均转动延迟约多少ms？",["11.11","5.56","60"],1,"平均半圈：60/5400/2秒。"],["SSTF可能有什么问题？",["远处请求饥饿","内部碎片","页表越界"],0,"就近请求持续到来时远处请求可能长时间等待。"],["SPOOLing将打印请求先放哪里？",["CPU寄存器","磁盘输出井","页表"],1,"输出进程再把数据传给实际打印机。"]]'></div></section>
+
+<section class="chapter" id="c9" data-num="09" data-title="文件系统"><div class="chapter-body"><p class="source">第九章文件系统，含传统 UNIX 文件索引、目录、空闲块、打开文件</p>
+<h3>1. 文件与文件系统</h3><p>文件是具有名称的一组相关信息，文件系统负责文件组织、命名、存储空间管理、操作、共享与保护。文件按用途可分普通、目录、特殊文件等，文件属性包含名称、类型、大小、所有者、权限和时间。</p><p><b>逻辑结构</b>是用户看到的组织方式（无结构字节流或有结构记录，记录又可定长/变长）；<b>物理结构</b>是数据占用磁盘块的组织。存取可分顺序存取与直接/随机存取。</p>
+<h3>2. 文件物理结构</h3><table><tr><th>方式</th><th>特点</th></tr><tr><td>连续分配</td><td>起始块+长度即可定位，顺序及随机访问高效；需连续空间，不易增长，产生外部碎片</td></tr><tr><td>串联分配</td><td>每块保存下一块指针；增长容易，无连续空间要求；随机访问低效，指针有开销</td></tr><tr><td>FAT</td><td>把下一块指针集中在文件分配表，便于内存查询；仍需沿链接定位目标块</td></tr><tr><td>索引分配</td><td>每文件索引表保存数据块位置，便于随机访问；索引块占空间，大文件使用多级索引</td></tr></table>
+<h3>3. 多级索引计算（必会）</h3><p>若磁盘块 B 字节，每个块号占 a 字节，一个间接索引块可存 K=floor(B/a) 个块号。直接索引指向数据块；一级间接指向索引块，该索引块再指向数据块；二级间接需要两层索引，以此类推。</p>
+<div class="formula">直接项 d，每级间接项数分别 s1,s2,s3：
+文件数据块数上限 = d + s1×K + s2×K² + s3×K³
+文件数据大小上限 = 上式 × B
+实际文件数据块数 = ceil(文件字节数 / B)</div>
+<div class="flow"><span>inode 直接项</span><i>›</i><span>数据块</span></div><div class="flow"><span>inode 一级间接项</span><i>›</i><span>索引块（K项）</span><i>›</i><span>数据块</span></div><div class="flow"><span>inode 二级间接项</span><i>›</i><span>索引块</span><i>›</i><span>一级索引块</span><i>›</i><span>数据块</span></div>
+<p><b>课程中的传统 UNIX 模型：</b>8项 i_addr 的小型文件可直接索引 8×512B；大型文件采用前7项一级间接，巨型文件再增加最后一项二级间接。如果每索引块256地址，巨型上限为 (7×256+256²)×512B。System V 课件用13项，前10直接、后3项分别为一、二、三级间接。课件给出的 256 地址/块与另一道题给定的 512B块、4B块号不同，实际计算必须按题目给的 K 值，不能直接套256。</p>
+<div class="example"><b>课件例题（按 System V 13项，512B/块、4B块号）：</b>K=128。1890B需4个数据块，均为直接索引；6250B需13个块，10直接、3经一级间接，额外1个索引块；137200B需268块，10直接、128一级、剩130二级，二级需要1个上层索引块及2个下层索引块。合计4个间接索引块（含一级独立索引块），数据块268。注意文件大小不含索引块，若问总磁盘占用才加索引块（是否含 inode 按题意）。</div>
+<h3>4. 目录结构、路径与链接</h3><p>FCB（文件控制块）记录文件属性和物理结构；UNIX inode 将名称与文件属性/块地址分离，目录项主要保存文件名与 inode 编号。一级目录重名冲突多；树形目录允许不同目录同名并改善查找组织。绝对路径从根目录开始，相对路径从当前目录开始；<code>.</code>是当前目录，<code>..</code>是父目录。</p>
+<table><tr><th>硬链接</th><th>软链接（符号链接）</th></tr><tr><td>多个目录项指向同一 inode，链接计数增加</td><td>独立文件，其内容是目标路径</td></tr><tr><td>删除一个名字不影响其他硬链接；通常不能跨文件系统</td><td>可跨文件系统，目标被删除或移动可能成为悬空链接</td></tr></table>
+<p>硬链接文件数据通常在链接数为0且没有进程仍打开它时才可回收。符号链接有独立 inode，不增加目标的硬链接数。文件保护可用用户/组/其他的读写执行权限、访问控制表等。</p>
+<h3>5. 打开文件机构（会画结构）</h3><div class="flow"><span>进程 fd 表</span><i>›</i><span>系统打开文件表（偏移、标志等）</span><i>›</i><span>内存 inode（属性与块映射）</span><i>›</i><span>磁盘数据</span></div>
+<p>open 查找路径并验证权限，建立打开文件项，返回文件描述符。read/write 按描述符找到文件及当前偏移，close 释放对应引用。独立两次 open 通常得到不同打开文件描述，偏移独立；fork 继承 fd 或 dup 创建副本可共享同一个打开文件描述，因此偏移共享。</p>
+<h3>6. 空闲块管理与备份</h3><ul><li>空闲表：记录连续空闲块起址、长度；空闲链表：空闲块串起来。</li><li>位示图：每块一个 bit；哪一个数表示空闲由题意定义。若字长 w，字编号 i 与位号 j 均从0计，则块号 i×w+j。若从1开始编号，要先换算为0基。</li><li>成组链接：传统 UNIX 将一组空闲块号保存于内存管理块，组中有链接到下一组的块；分配取栈顶，取空时读下一组；回收时若组满，把原组写入被回收块再作为新组链接。</li><li>文件卷包括引导块、超级块（管理信息）、inode区域和数据区域等；实际布局随文件系统。</li><li>全量备份：备份全部；增量备份：只备份上一次备份之后发生变化的内容。恢复增量备份需完整备份加后续各个增量。</li></ul>
+<details><summary>练习：4KB块，块地址4B，10直接、1一级、1二级、1三级。最大文件如何计算？</summary>K=4096/4=1024。最大数据大小=(10+1024+1024²+1024³)×4096 字节。如果题目另有限制文件长度字段或磁盘容量，还应取较小值。</details>
+</div><div class="quiz" data-q='[["512B块、4B块号，一个索引块能保存几个块号？",["64","128","256"],1,"512/4=128。"],["硬链接的两个不同文件名一般指向？",["不同inode","同一个inode","不同磁盘卷"],1,"两者共享同一个文件对象。"],["文件大小1025B、块大小512B，需要几个数据块？",["2","3","4"],1,"向上取整为3。"],["fork后继承的文件描述符是否可能共享文件偏移？",["可能","绝不可能"],0,"它们引用同一个打开文件描述。"]]'></div></section>
+
+<section class="chapter" id="linux" data-num="09+" data-title="Linux 系统实例"><div class="chapter-body"><p class="source">附加旧版 Linux 系统 PPT。以下涉及 2.4/2.6 时代机制时按课件历史模型讲解，不作为现代内核实现说明。</p>
+<h3>1. 内核结构与中断</h3><p>Linux 为类 UNIX、多用户、多任务系统，采用模块化单内核，支持多处理器、多线程、多文件系统。用户态由系统调用进入核心态。旧 x86 课件以 Ring3用户态、Ring0内核态、int 0x80 为例。</p>
+<p>中断上半部快速处理紧迫硬件事件，下半部延迟执行较耗时工作。课件介绍 tasklet（基于软中断，不能睡眠）与工作队列（内核线程执行，可睡眠和重新调度）。教材所示的具体中断屏蔽实现应按内核版本区分。</p>
+<p>旧版系统调用实现：用户传号及参数，SAVE_ALL保存现场，检查调用号，通过 sys_call_table 分派到内核服务，返回用户态。添加新系统调用的历史实验思路是添加服务例程、编号、表项、编译内核及用户测试；具体代码位置随架构和版本变化。</p>
+<h3>2. Linux 进程和调度</h3><p>进程/线程在内核中用任务结构 task_struct 描述。TASK_RUNNING 同时包含正在运行和就绪；TASK_INTERRUPTIBLE 可被信号唤醒；TASK_UNINTERRUPTIBLE 通常等待特定事件；TASK_STOPPED 暂停；僵尸保留退出信息直到父进程收集。fork 创建子进程，写时复制避免立即复制全部页面。退出使用 exit，exec 是程序映像替换。</p>
+<p>课件采用历史 O(1) 进程调度器，基于优先级、动态时间片；每 CPU 有 runqueue 与活动/过期优先级数组，可运行任务用尽时间片后加入过期数组，活动数组为空时交换两数组。位图快速定位最高优先级。其设计考虑交互型/I/O密集进程和 CPU 密集型进程的不同需求。现代 Linux 普通任务调度实现已经演变。</p>
+<h3>3. Linux 内存管理</h3><p>课件的 32 位 x86 模型先分段到线性地址，再分页到物理地址（传统非PAE的4KB页常拆为10位页目录、10位页表、12位偏移）；Linux 概念中用多级页表 PGD、PMD、PTE，具体层数因架构而异。</p><p>每个物理页框用 page 结构描述，按区管理（如 DMA、NORMAL、HIGHMEM，具体架构不同）。伙伴分配器按 2 的幂次页框块管理。请求3页通常取4页块，找更大的空闲块逐层均分；释放时，若同阶伙伴也空闲，则合并，更高阶继续尝试。伙伴块必须同阶且地址满足配对关系，不是所有相邻块都能合并。</p><p>进程地址空间用 mm_struct 描述，虚拟内存区域用 vm_area_struct 描述（代码、数据、堆、栈、映射文件），页面权限及映射关系由内核维护。</p>
+<h3>4. 设备驱动与文件系统</h3><p>字符设备以字符流方式访问，块设备以块方式访问，设备文件让程序用类似文件的接口访问设备。主设备号关联驱动/设备类，次设备号区分实例；驱动提供 open/read/write 等操作函数。VFS 使用统一抽象对接不同具体文件系统。VFS 的超级块、inode、dentry、file 分别描述文件系统、文件实体、目录项/路径和打开文件。</p><p>Ext2 将磁盘划为块组，各组可含块位图、inode位图、inode表及数据块；超级块记录文件系统整体元数据。传统 Ext2 inode 采用12个直接地址、1个一级、1个二级、1个三级间接地址。最大文件计算按块大小、块号大小与实际限制计算，区别于前面 System V 的10个直接项。</p>
+</div><div class="quiz" data-q='[["哪个下半部机制可在进程上下文睡眠？",["tasklet","工作队列"],1,"工作队列由内核线程执行。"],["伙伴分配算法中请求3页一般取得多少页？",["3","4","8"],1,"向上取整到2的幂。"],["Linux的TASK_RUNNING包含？",["仅运行","运行与就绪","僵尸"],1,"可运行状态包括正在执行和等待CPU。"]]'></div></section>
+
+<section class="chapter" id="arm" data-num="实" data-title="ARM 裸机与缺失课件补充"><div class="chapter-body"><p class="source">ARM裸机程序详解 PDF、arm-bare 实际源码 ZIP；另含未上传的两份课件的通用原理补充</p>
+<h3>1. ARM 裸机示例的运行过程</h3><p>课件使用 QEMU 模拟 versatilepb 板（ARM926EJ-S / ARMv5TE），在没有操作系统、libc 的情况下输出 Hello World。交叉编译是用主机工具生成目标 ARM 机器码，Makefile 组织汇编、编译、链接及 objcopy。ELF 包含入口、段等信息供加载器使用，bin 为去掉 ELF 元信息的纯镜像。</p>
+<table><tr><th>文件</th><th>负责的工作</th></tr><tr><td>Makefile</td><td>将 start.s、main.c、uart.c 等构建为 ELF / BIN</td></tr><tr><td>link.ld</td><td>规定入口 _start 和各段的内存位置（课件案例从0x10000开始）</td></tr><tr><td>start.s</td><td>建立栈、清零 .bss、必要时复制 .data，再调用 main</td></tr><tr><td>main.c</td><td>执行应用逻辑、打印和循环</td></tr><tr><td>uart.c/h</td><td>轮询 PL011 UART 状态寄存器，写数据寄存器，字符输出</td></tr></table>
+<div class="flow"><span>QEMU 加载 ELF</span><i>›</i><span>跳到 _start</span><i>›</i><span>初始化内存与栈</span><i>›</i><span>main()</span><i>›</i><span>UART显示字符</span></div>
+<p><b>MMIO：</b>把设备寄存器映射到地址空间，CPU通过读写指定地址操作设备。示例 UART0 基址为 0x101F1000；写 data register 之前检查发送 FIFO 状态；volatile 用于避免编译器将这类访问当作普通无副作用操作随意消除。它不等同于原子性或内存屏障。</p>
+<pre>make
+make run
+# 基本运行方式（课件案例）
+qemu-system-arm -M versatilepb -kernel build/hello.elf -nographic</pre>
+<h3>2. CPU 特权模式切换（缺失课件补充）</h3><p>ARMv5 的 CPSR 当前程序状态寄存器包含条件标志、中断屏蔽位和低5位处理器模式。不同异常模式具有 banked SP/LR（以及可能的其他组寄存器），异常模式通常有 SPSR 保存进入异常前的 CPSR。ARMv5 常见模式如下，不要与 AArch64 的 EL0–EL3 混淆。</p>
+<table><tr><th>模式</th><th>CPSR M[4:0]</th><th>作用</th></tr><tr><td>USR</td><td>0x10</td><td>用户非特权</td></tr><tr><td>FIQ</td><td>0x11</td><td>快速中断</td></tr><tr><td>IRQ</td><td>0x12</td><td>普通中断</td></tr><tr><td>SVC</td><td>0x13</td><td>监督者/软件异常</td></tr><tr><td>ABT</td><td>0x17</td><td>预取或数据访问异常</td></tr><tr><td>UND</td><td>0x1B</td><td>未定义指令</td></tr><tr><td>SYS</td><td>0x1F</td><td>特权系统模式，与USR共享寄存器组</td></tr></table>
+<p>现有源码中 <code>mode_demo.c</code> 实际演示 SVC、IRQ、ABT、UND、SYS 顺序切换。每次通过特权 MSR 修改 CPSR 控制字段、安装目标模式的独立栈、跳至新的 C 函数；主动切换不是硬件触发 IRQ/ABT 异常，程序还保持 I/F 中断屏蔽位为1。模式切换会改变当前可见的 banked SP/LR，不能让旧 C 栈帧跨越栈切换继续返回。</p>
+<p>真正的受控异常/系统调用流程依 CPU 架构：用户态触发 SVC 或硬件异常，硬件保存必要返回状态并进入对应模式和异常向量；内核入口保存现场、处理事件，最后根据异常类型正确恢复状态与返回地址。用户模式不能任意写 CPSR 模式字段以获得特权。</p>
+<h3>3. 简单 OS 如何从裸机演化而来（缺失课件补充）</h3><ol><li>初始化栈、内存、UART 和中断向量表，使内核能够正常运行。</li><li>建立定时器和中断服务例程，形成可抢占调度的时间基础。</li><li>为每个任务构建独立栈、任务控制块或 PCB，保存 PC、SP 与寄存器等上下文。</li><li>维护就绪、运行、阻塞状态；调度器选任务，上下文切换恢复所选任务现场。</li><li>逐渐加入系统调用、用户态与内核态隔离、内存保护、文件及设备接口。</li></ol>
+<p>最简单的裸机程序只有单一控制流程且通常直接访问硬件；简单内核增加资源管理与抽象，支持多个任务，之后才能逐渐增加权限隔离等功能。具体《简单OS详解》的代码结构、接口、实验题仍需课件提供后核对。</p>
+<details><summary>简答题：裸机 main 和 Linux 用户 main 有何区别？</summary>裸机启动代码需要自己设置栈、初始化内存、与硬件寄存器打交道，没有 OS 为其创建进程；普通用户程序由操作系统和运行时加载，使用虚拟地址空间及系统调用访问资源，不能擅自执行特权操作。</details>
+</div><div class="quiz" data-q='[["设置栈和清零.bss主要由课程项目哪个文件负责？",["uart.c","start.s","main.c"],1,"start.s建立C代码运行前的环境。"],["ARMv5 CPSR的M字段表示？",["当前CPU模式","文件名","线程数量"],0,"低5位编码处理器模式。"],["主动修改CPSR到IRQ模式等同于真实硬件IRQ异常吗？",["等同","不等同"],1,"主动切换只改变模式，不会自动产生真实异常的全部保存与向量流程。"]]'></div></section>
+
+<section class="chapter" id="exam" data-num="✓" data-title="考前速查"><div class="chapter-body"><p class="source">建议先做计算题，再回到概念；重点为课件小结和常见题型整理。</p>
+<h3>大题优先复习顺序</h3><div class="checklist"><a href="#c4"><b>PV 信号量</b><br>初值、顺序、前驱关系、生产者消费者、读写者</a><a href="#c5"><b>银行家算法</b><br>Need、Available、试分配与安全序列</a><a href="#c6"><b>CPU 调度</b><br>甘特图、周转、带权周转、RR</a><a href="#c7"><b>地址转换与页置换</b><br>页号偏移、缺页率、FIFO/LRU/OPT</a><a href="#c8"><b>设备与磁盘算法</b><br>寻道、转动、FCFS/SSTF/扫描</a><a href="#c9"><b>文件物理结构</b><br>多级索引容量、目录、打开文件表</a></div>
+<h3>公式速记</h3><div class="formula">周转时间 = 完成 - 到达；带权周转 = 周转 / 服务
+响应比 = 1 + 等待 / 服务
+Need = Max - Allocation；Work = Available
+页号 = 地址整除页大小；偏移 = 地址取模页大小
+物理地址 = 页框号 × 页大小 + 偏移
+缺页率 = 缺页次数 / 总访问次数
+磁头总移动 = Σ |后一磁道 - 前一磁道|
+平均旋转延迟(ms) = 30000 / RPM
+每索引块地址数 K = 块大小 / 块号字节数（向下取整）
+文件块数 = ceil(文件大小 / 块大小)</div>
+<h3>考前闭卷练习（先答再展开）</h3>
+<details><summary>1. 画三态模型，解释运行到就绪、运行到阻塞分别为什么。</summary>就绪调度到运行；运行因抢占/时间片结束变就绪；运行因等待I/O/资源变阻塞；阻塞事件到来变就绪。运行到就绪仍满足执行条件但失去CPU，运行到阻塞则尚不能执行。</details>
+<details><summary>2. 用PV描述A、B、C三者：必须A完成才B与C开始。</summary>分别设置 sB=0、sC=0。A执行完后 V(sB); V(sC)；B执行前 P(sB)；C执行前 P(sC)。两个后继都要收到许可，不能只发出一次V。</details>
+<details><summary>3. 三进程共享8资源，各自最大需求(5,4,3)，已分配(2,2,2)。是否安全？</summary>Available=2，Need=(3,2,1)。P2或P3均可先完成。例 P2完成 Work=4，P1完成 Work=6，P3完成 Work=8，因此安全。</details>
+<details><summary>4. A(0,4)、B(1,1)、C(2,2)，按非抢占SJF排程并求平均周转。</summary>A 0–4、B 4–5、C 5–7。周转4、4、5，平均13/3=4.33。带权周转1、4、2.5，平均2.5。</details>
+<details><summary>5. 页大小2KB，虚拟地址6149，查得页框10，求物理地址。</summary>6149=3×2048+5，页号3，偏移5。物理地址=10×2048+5=20485。</details>
+<details><summary>6. 3个页框，FIFO访问1,2,3,1,4,1,2，求缺页次数及缺页率。</summary>前3次缺页，第四次命中；4淘汰1，第六次1淘汰2，第七次2淘汰3，合计6次缺页，6/7约85.71%。</details>
+<details><summary>7. 磁头50，请求20、80、45，FCFS与SSTF分别移动多少？</summary>FCFS：30+60+35=125。SSTF：50到45(5)、45到20(25)、20到80(60)，总90。</details>
+<details><summary>8. 1KB块，4B块号，12直接、1一级、1二级、1三级。计算最大文件的数据大小。</summary>K=256，数据块上限=12+256+256²+256³，乘1024字节即可（忽略实际文件大小限制）。</details>
+<details><summary>9. 解释中断、系统调用、进程切换的差别。</summary>中断/异常是控制转移处理事件的机制；系统调用是应用主动请求内核服务的接口；进程切换是调度不同任务的上下文保存恢复。系统调用可触发进程切换但不是必然。</details>
+<details><summary>10. 解释死锁必要条件和解决方法。</summary>互斥、请求并保持、不剥夺、循环等待。预防破坏任意条件，避免在每次分配时判断安全状态，检测解除允许发生然后识别并终止、回退或剥夺资源。</details>
+</div></section>
+<div class="footer">复习记录保存在当前浏览器 · 不向服务器发送练习数据<br><a href="#top">返回顶部</a> · <a href="./index.html">课程主页</a></div>
+</main></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), sections=[...document.querySelectorAll('.chapter')], key='os-review-v1';
+let state={done:{},answers:{}};try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&saved.done&&saved.answers)state=saved}catch(e){}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}updateProgress()}
+function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function table(headers,rows){const t=node('table'),head=node('thead'),r=node('tr');headers.forEach(h=>r.append(node('th',h)));head.append(r);t.append(head);const b=node('tbody');rows.forEach(row=>{const tr=node('tr');row.forEach(v=>tr.append(node('td',String(v))));b.append(tr)});t.append(b);return t}
+let qTotal=0;const nav=$('nav');
+sections.forEach(sec=>{
+  const h=node('header',undefined,'chapter-head'),title=node('div'),topic=node('div',sec.dataset.num==='✓'?'考前训练':'CHAPTER '+sec.dataset.num,'topic'),heading=node('h2',sec.dataset.title),done=node('button','标记已复习','done');
+  title.append(topic,heading);h.append(title,done);sec.prepend(h);done.type='button';done.setAttribute('aria-pressed','false');
+  function refresh(){done.textContent=state.done[sec.id]?'✓ 已复习':'标记已复习';done.classList.toggle('checked',!!state.done[sec.id]);done.setAttribute('aria-pressed',String(!!state.done[sec.id]));status.textContent=state.done[sec.id]?'✓':''}
+  const link=node('a');link.href='#'+sec.id;link.dataset.target=sec.id;const status=node('span','','status');link.append(node('span',sec.dataset.num,'navnum'),node('span',sec.dataset.title),status);nav.append(link);refresh();
+  done.onclick=()=>{state.done[sec.id]=!state.done[sec.id];refresh();save()};
+  const quiz=sec.querySelector('.quiz');if(!quiz)return;const questions=JSON.parse(quiz.dataset.q);qTotal+=questions.length;quiz.append(node('h3','章节自测'));
+  questions.forEach(([question,choices,correct,explain],i)=>{const k=sec.id+'-'+i,wrap=node('div',undefined,'quiz-item'),opts=node('div',undefined,'options'),feedback=node('div','','feedback');feedback.setAttribute('aria-live','polite');
+    wrap.append(node('p',(i+1)+'. '+question),opts,feedback);quiz.append(wrap);
+    choices.forEach((choice,j)=>{let b=node('button',String.fromCharCode(65+j)+'. '+choice);b.type='button';opts.append(b);b.onclick=()=>{state.answers[k]=j;render();save()}});
+    function render(){let selected=state.answers[k];[...opts.children].forEach((b,j)=>{b.className='';b.setAttribute('aria-pressed',String(selected===j));if(selected!==undefined){if(j===correct)b.className='correct';else if(j===selected)b.className='incorrect'}});feedback.textContent=selected===undefined?'':(selected===correct?'回答正确。':'再想一下。正确选项 '+String.fromCharCode(65+correct)+'。')+explain;}
+    render();
+  })
+});
+function updateProgress(){const n=sections.filter(s=>state.done[s.id]).length;$('progressLabel').textContent='复习进度 '+n+'/'+sections.length;$('progressBar').style.width=(n/sections.length*100)+'%';let answered=0,correct=0;sections.forEach(sec=>{const q=sec.querySelector('.quiz');if(q)JSON.parse(q.dataset.q).forEach((item,i)=>{let v=state.answers[sec.id+'-'+i];if(v!==undefined){answered++;if(v===item[2])correct++}})});$('quizProgress').textContent='自测 '+answered+'/'+qTotal+' · 答对 '+correct}
+updateProgress();
+$('reset').onclick=()=>{if(confirm('清除本浏览器的复习进度及自测答题记录？')){try{localStorage.removeItem(key)}catch(e){}location.reload()}};
+$('search').addEventListener('input',()=>{let term=$('search').value.trim().toLowerCase(),count=0;sections.forEach(s=>{let yes=!term||(s.dataset.title+' '+s.textContent).toLowerCase().includes(term);s.classList.toggle('hide',!yes);nav.querySelector('[data-target="'+s.id+'"]').classList.toggle('hide',!yes);if(yes)count++});$('searchInfo').classList.toggle('hide',!term);$('searchInfo').textContent='搜索 '+term+' · 找到 '+count+' 个章节。清空搜索以显示全部。'});
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){[...nav.children].forEach(a=>a.classList.toggle('active',a.dataset.target===entry.target.id))}},{rootMargin:'-10% 0px -65% 0px'});sections.forEach(s=>observer.observe(s))}
+document.querySelectorAll('table').forEach(t=>{if(!t.parentElement.classList.contains('table-wrap')){const w=node('div',undefined,'table-wrap');t.before(w);w.append(t)}});
+const fmt=n=>Number(n.toFixed(3)).toString();
+function nums(s){const a=s.trim().split(/[\s,，;；]+/);if(!s.trim()||a.some(x=>!/^\d+$/.test(x)||!Number.isSafeInteger(+x)))throw Error('请输入非负整数，用空格或逗号分隔。');return a.map(Number)}
+function int(v,min=0,max=1000000000){if(!/^\d+$/.test(String(v).trim()))throw Error('请输入有效整数。');let p=Number(v);if(!Number.isSafeInteger(p)||p<min||p>max)throw Error('整数超出允许范围。');return p}
+function lines(s){return s.trim().split(/\n+/).filter(x=>x.trim())}
+function output(id,fn){const r=$(id);r.replaceChildren();try{fn(r)}catch(e){r.append(node('p','请检查输入：'+e.message,'warning'))}}
+function runBank(){output('bankResult',r=>{
+ let av=nums($('bankAv').value),max=lines($('bankMax').value).map(nums),a=lines($('bankAlloc').value).map(nums);
+ if(av.length>12||max.length>30||!max.length||max.length!==a.length||[...max,...a].some(row=>row.length!==av.length))throw Error('矩阵维度必须一致，最多30个进程、12种资源。');
+ let need=max.map((row,i)=>row.map((n,j)=>n-a[i][j]));if(need.some(row=>row.some(n=>n<0)))throw Error('Allocation 不能超过 Max。');
+ let req=$('bankReq').value.trim(),p=$('bankPid').value.trim(),requestApplied=false;
+ if(req||p){let i=int(p,0,max.length-1),q=nums(req);if(q.length!==av.length)throw Error('Request 维度不匹配。');if(q.some((n,j)=>n>need[i][j])){r.append(node('p','请求超过 Need，拒绝。','warning'));return}
+ if(q.some((n,j)=>n>av[j])){r.append(node('p','当前 Available 不足，进程需等待。','warning'));return}
+ av=av.map((n,j)=>n-q[j]);a[i]=a[i].map((n,j)=>n+q[j]);need[i]=need[i].map((n,j)=>n-q[j]);requestApplied=true;}
+ let work=[...av],finish=new Set(),steps=[];
+ while(finish.size<a.length){let i=need.findIndex((row,k)=>!finish.has(k)&&row.every((n,j)=>n<=work[j]));if(i<0)break;let before=work.join(' ');work=work.map((n,j)=>n+a[i][j]);finish.add(i);steps.push(['P'+i,before,need[i].join(' '),a[i].join(' '),work.join(' ')])}
+ r.append(node('p','试算 Available = ['+av.join(', ')+']'),table(['进程','Need','Allocation'],need.map((n,i)=>['P'+i,n.join(' '),a[i].join(' ')])));
+ if(steps.length)r.append(table(['完成进程','原Work','Need','释放','新Work'],steps));
+ let safe=finish.size===a.length;r.append(node('p',safe?'安全序列：'+[...finish].map(i=>'P'+i).join('、')+(requestApplied?'。本次请求可批准。':'。'):'不安全：剩余进程 '+need.map((_,i)=>i).filter(i=>!finish.has(i)).map(i=>'P'+i).join('、')+' 无法满足。'+(requestApplied?'本次请求应撤销试分配。':''),safe?'tip':'warning'));
+})}
+function runCPU(){output('cpuResult',r=>{
+ let a=lines($('cpuInput').value).map((line,i)=>{let v=line.trim().split(/[\s,，]+/);if(v.length!==3||v[0].length>18)throw Error('每行输入 任务名 到达时刻 服务时间。');let t=int(v[1],0,10000),b=int(v[2],1,10000);return{name:v[0],arrival:t,burst:b,rem:b,i,first:null,end:null}});
+ if(!a.length||a.length>35||new Set(a.map(x=>x.name)).size!==a.length||a.reduce((s,x)=>s+x.burst,0)>20000)throw Error('任务名须唯一，最多35项，总执行时间不超过20000。');
+ let alg=$('cpuAlg').value,q=alg==='RR'?int($('cpuQ').value,1,10000):1,t=0,segments=[],queue=[],pending=[...a].sort((x,y)=>x.arrival-y.arrival||x.i-y.i),idx=0,finished=0;
+ const add=(name,start,end)=>{const last=segments[segments.length-1];if(last&&last.name===name&&last.end===start){last.end=end}else segments.push({name,start,end})};
+ const enqueue=()=>{while(idx<pending.length&&pending[idx].arrival<=t)queue.push(pending[idx++])};
+ while(finished<a.length){enqueue();if(!queue.length){let n=pending[idx].arrival;add('空闲',t,n);t=n;enqueue()}
+ let proc;
+ if(alg==='RR'||alg==='FCFS')proc=queue.shift();
+ else{let cmp=alg==='SJF'?(x,y)=>x.burst-y.burst:alg==='SRTF'?(x,y)=>x.rem-y.rem:(x,y)=>(1+(t-y.arrival)/y.burst)-(1+(t-x.arrival)/x.burst);queue.sort((x,y)=>cmp(x,y)||x.arrival-y.arrival||x.i-y.i);proc=queue.shift()}
+ if(proc.first===null)proc.first=t;let duration=alg==='RR'?Math.min(q,proc.rem):alg==='SRTF'?Math.min(proc.rem,idx<pending.length?pending[idx].arrival-t:proc.rem):proc.rem;
+ add(proc.name,t,t+duration);t+=duration;proc.rem-=duration;enqueue();
+ if(proc.rem===0){proc.end=t;finished++}else queue.push(proc);
+ }
+ const gantt=node('div',undefined,'gantt');segments.forEach(s=>{let el=node('div',s.name,'seg');el.style.flexGrow=String(s.end-s.start);el.append(node('small',s.start+'–'+s.end));gantt.append(el)});r.append(gantt,table(['任务','首次','完成','周转','带权周转','等待'],a.map(x=>[x.name,x.first,x.end,x.end-x.arrival,fmt((x.end-x.arrival)/x.burst),x.end-x.arrival-x.burst])));
+ const avg=a.reduce((s,x)=>s+x.end-x.arrival,0)/a.length,avgw=a.reduce((s,x)=>s+(x.end-x.arrival)/x.burst,0)/a.length;
+ r.append(node('p','平均周转 '+fmt(avg)+'；平均带权周转 '+fmt(avgw),'tip'));
+})}
+function runAddr(){output('addrResult',r=>{let a=int($('addrA').value,0,2**40),l=int($('addrL').value,1,2**30),f=int($('addrF').value,0,2**30),off=Math.floor(Math.log2(l));if(2**off!==l)throw Error('请输入2的幂作为页面大小。');const p=Math.floor(a/l),d=a%l,pa=f*l+d;if(!Number.isSafeInteger(pa))throw Error('结果超过安全整数范围。');r.append(node('div','页号 = '+p+'，偏移 = '+d+'，偏移位数 = '+off+'\n物理地址 = '+f+' × '+l+' + '+d+' = '+pa+' 字节','formula'))})}
+function runPage(){output('pageResult',r=>{
+ let refs=nums($('pageRef').value),cap=int($('pageFrames').value,1,20),alg=$('pageAlg').value;if(refs.length>160)throw Error('最多160次访问。');let f=Array(cap).fill(null),last=Array(cap).fill(-1),birth=Array(cap).fill(-1),use=Array(cap).fill(0),hand=0,miss=0,replacements=0,rows=[];
+ refs.forEach((v,i)=>{let p=f.indexOf(v),victim='—',status='命中';
+ if(p<0){status='缺页';miss++;let empty=f.indexOf(null);
+ if(alg==='Clock'){while(f[hand]!==null&&use[hand]){use[hand]=0;hand=(hand+1)%cap}p=hand;hand=(hand+1)%cap}
+ else if(empty>=0)p=empty;
+ else if(alg==='FIFO')p=birth.indexOf(Math.min(...birth));
+ else if(alg==='LRU')p=last.indexOf(Math.min(...last));
+ else{let future=f.map(x=>{let n=refs.indexOf(x,i+1);return n===-1?Infinity:n});p=future.indexOf(Math.max(...future))}
+ if(f[p]!==null){victim=String(f[p]);replacements++}f[p]=v;birth[p]=i;
+ }last[p]=i;use[p]=1;rows.push([i+1,v,f.map(x=>x===null?'—':x).join(' | '),status,victim,alg==='Clock'?use.join(' ')+' / 指针'+(hand+1):'—'])
+ });r.append(table(['步','访问页','页框内容','结果','淘汰','Clock引用位/指针'],rows));r.append(node('p','缺页 '+miss+' 次；实际置换 '+replacements+' 次；缺页率 '+fmt(100*miss/refs.length)+'%','tip'));
+})}
+function runDisk(){output('diskResult',r=>{
+ let refs=nums($('diskRef').value),max=int($('diskMax').value,1,1000000),start=int($('diskStart').value,0,max),alg=$('diskAlg').value,up=$('diskDir').value==='up',countJump=$('diskJump').value==='yes';
+ if(refs.length>100||refs.some(x=>x>max))throw Error('请求需处在0至最大磁道间，最多100项。');let seq=[],cur=start,total=0,rows=[];
+ const add=(n,label='服务',jump=false)=>{let d=jump&&!countJump?0:Math.abs(n-cur);total+=d;rows.push([cur,n,label,d,total]);cur=n;seq.push(n)};
+ if(alg==='FCFS')refs.forEach(n=>add(n));
+ else if(alg==='SSTF'){let pending=[...refs];while(pending.length){let best=pending.reduce((idx,x,i)=>Math.abs(x-cur)<Math.abs(pending[idx]-cur)?i:idx,0);add(pending.splice(best,1)[0])}}
+ else{let equal=refs.filter(x=>x===start),first=refs.filter(x=>up?x>start:x<start).sort((a,b)=>up?a-b:b-a),other=refs.filter(x=>up?x<start:x>start).sort((a,b)=>up?a-b:b-a);equal.forEach(n=>add(n));first.forEach(n=>add(n));
+ if(other.length){if(alg==='SCAN'||alg==='C-SCAN'){if(cur!==(up?max:0))add(up?max:0,'端点');if(alg==='C-SCAN'){add(up?0:max,'循环跳转',true);other.forEach(n=>add(n))}else other.reverse().forEach(n=>add(n))}
+ else if(alg==='LOOK')other.reverse().forEach(n=>add(n));
+ else{add(other[0],'循环跳转并服务',true);other.slice(1).forEach(n=>add(n))}}
+ }
+ r.append(node('p','磁头路径：'+[start,...seq].join(' → ')),table(['起始','到达','操作','计入距离','累计'],rows),node('p','移动总距离 '+total+' 道；平均 '+fmt(total/refs.length)+' 道/请求','tip'));
+})}
+[['runBank',runBank],['runCPU',runCPU],['runAddr',runAddr],['runPage',runPage],['runDisk',runDisk]].forEach(([id,fn])=>{$(id).onclick=fn;fn()});
+</script>
+</body></html>
